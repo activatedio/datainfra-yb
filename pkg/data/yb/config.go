@@ -3,7 +3,15 @@ package yb
 // DefaultPort is the default YSQL port for a YugabyteDB cluster.
 const DefaultPort = 5433
 
-// Config represents the configuration for a YugabyteDB YSQL connection
+// Config represents the configuration for a YugabyteDB YSQL connection.
+//
+// The `json` tags here do not configure cs: cs reads a `key` tag, and where
+// none is present it derives the key from the Go field name with a lowerCamel
+// that lowercases a leading run of capitals. So EnableSQLLogging binds from
+// `enableSqllogging` and not from the `enableSqlLogging` its json tag prints
+// — which is why it now carries an explicit key tag pinning what it already
+// binds. A field whose name begins with an acronym needs that tag; the rest
+// derive to what a reader would predict.
 type Config struct {
 
 	// Hosts specifies the YSQL host addresses of the YugabyteDB cluster nodes.
@@ -25,7 +33,10 @@ type Config struct {
 	EnableDefaultTransaction bool `json:"enableDefaultTransaction"`
 
 	// EnableSQLLogging determines whether SQL statement logging is enabled.
-	EnableSQLLogging bool `json:"enableSqlLogging"`
+	// The key is `enableSqllogging`, pinned rather than tidied: kit's
+	// published configuration reference lists it verbatim, so renaming it
+	// would silently orphan config written from those pages.
+	EnableSQLLogging bool `json:"enableSqlLogging" key:"enableSqllogging"`
 
 	// MaxIdleConns optionally overrides the maximum number of idle connections in the pool.
 	MaxIdleConns *int `json:"maxIdleConns"`
