@@ -40,4 +40,15 @@ type Config struct {
 
 	// MaxIdleConns optionally overrides the maximum number of idle connections in the pool.
 	MaxIdleConns *int `json:"maxIdleConns"`
+
+	// SSLMode is libpq's sslmode (disable, require, verify-ca, verify-full),
+	// passed to the postgres driver as datagorm.Config.SSLMode. Empty is the
+	// driver default. The key is `sslmode`, the spelling datagorm.Config's
+	// untagged field binds, so a config written for either backend reads the
+	// same.
+	SSLMode string `json:"sslmode" key:"sslmode"`
+
+	// SSLRootCert is the path to the CA bundle that verifies the server, for
+	// the verify-* modes. The key is `sslrootCert`, as datagorm.Config's.
+	SSLRootCert string `json:"sslrootCert" key:"sslrootCert"`
 }

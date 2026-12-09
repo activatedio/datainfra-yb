@@ -28,6 +28,8 @@ func NewGormConfig(config *Config) *datagorm.Config {
 		EnableDefaultTransaction: config.EnableDefaultTransaction,
 		EnableSQLLogging:         config.EnableSQLLogging,
 		MaxIdleConns:             config.MaxIdleConns,
+		SSLMode:                  config.SSLMode,
+		SSLRootCert:              config.SSLRootCert,
 	}
 }
 
